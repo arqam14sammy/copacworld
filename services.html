@@ -1,0 +1,537 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Voltage Solution Limited</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --dark-blue: #004499;
+            --light-blue: #e6f2ff;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --text-dark: #333333;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-blue);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--light-blue);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Service Sections */
+        .service-section {
+            padding: 5rem 2rem;
+        }
+
+        .service-section:nth-child(even) {
+            background: var(--gray);
+        }
+
+        .service-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .service-info h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-info p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .service-info ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-info li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .service-info li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .service-image {
+            background: var(--light-blue);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .service-image svg {
+            max-width: 100%;
+        }
+
+        /* Advantages Section */
+        .advantages {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .advantages-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-card {
+            background: var(--gray);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .advantage-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .advantage-card p {
+            color: #666;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: var(--light-blue);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #002244;
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .service-content {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img src="/home/arqam/Downloads/WhatsApp Image 2026-05-07 at 9.19.12 AM.jpeg" alt="Voltage Solution Logo">
+                <span class="logo-text">Voltage Solution Limited</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Our Services</h1>
+        <p>Professional solutions for all your solar, security, and network needs</p>
+    </section>
+
+    <!-- Solar Section -->
+    <section class="service-section">
+        <div class="service-content">
+            <div class="service-info">
+                <h2>Solar System Installation</h2>
+                <p>Transform your home or business with clean, renewable solar energy. Our expert team provides complete solar panel installation solutions that 
+help you save money on electricity bills while contributing to a greener environment.</p>
+                <p>We offer both grid-tied and off-grid solar systems tailored to your specific energy needs.</p>
+                <ul>
+                    <li>Residential solar panel installation</li>
+                    <li>Commercial solar systems</li>
+                    <li>Solar battery storage solutions</li>
+                    <li>Solar inverter installation</li>
+                    <li>System maintenance and monitoring</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+            </div>
+            <div class="service-image">
+                <svg width="300" height="250" viewBox="0 0 300 250">
+                    <rect x="100" y="150" width="100" height="100" fill="#0066cc"/>
+                    <path d="M150 50 L170 100 L220 100 L180 140 L195 190 L150 160 L105 190 L120 140 L80 100 L130 100 Z" fill="#ff9900"/>
+                    <line x1="150" y1="150" x2="150" y2="100" stroke="#333" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- CCTV Section -->
+    <section class="service-section" style="background: var(--gray);">
+        <div class="service-content">
+            <div class="service-image">
+                <svg width="300" height="250" viewBox="0 0 300 250">
+                    <rect x="80" y="80" width="140" height="90" rx="10" fill="#0066cc"/>
+                    <circle cx="150" cy="125" r="25" fill="#333"/>
+                    <circle cx="150" cy="125" r="15" fill="#0066cc"/>
+                    <rect x="130" y="170" width="40" height="40" fill="#333"/>
+                    <line x1="100" y1="125" x2="80" y2="125" stroke="#0066cc" stroke-width="3"/>
+                    <line x1="200" y1="125" x2="220" y2="125" stroke="#0066cc" stroke-width="3"/>
+                </svg>
+            </div>
+            <div class="service-info">
+                <h2>CCTV Camera Systems</h2>
+                <p>Protect what matters most with our advanced CCTV security camera systems. We provide comprehensive security solutions for both residential and 
+commercial properties.</p>
+                <p>Our systems allow you to monitor your property from anywhere in the world using your smartphone or computer.</p>
+                <ul>
+                    <li>HD and 4K camera installations</li>
+                    <li>Wireless and wired systems</li>
+                    <li>Remote viewing via mobile app</li>
+                    <li>Night vision cameras</li>
+                    <li>24/7 recording and monitoring</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CCTV Advantages -->
+    <section class="advantages">
+        <div class="section-title">
+            <h2>Advantages of CCTV Camera Systems</h2>
+            <p>Why every home and business needs a security camera system</p>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <h3>🛡️ Crime Deterrence</h3>
+                <p>Visible security cameras discourage potential intruders and criminals from targeting your property. Studies show that homes and businesses 
+with CCTV are less likely to be broken into.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>📱 Remote Monitoring</h3>
+                <p>Monitor your property in real-time from anywhere using your smartphone, tablet, or computer. Stay connected to your home or business 24/7, 
+even when you're away.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🔍 Evidence Collection</h3>
+                <p>High-quality footage can be crucial for police investigations and insurance claims. CCTV provides valuable evidence in case of incidents or 
+disputes.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>👁️ 24/7 Protection</h3>
+                <p>Unlike human guards, CCTV cameras never sleep. They provide round-the-clock surveillance, ensuring your property is protected at all times, 
+day and night.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>💰 Cost-Effective Security</h3>
+                <p>CCTV systems are a one-time investment with minimal maintenance costs. They are much more affordable than hiring full-time security 
+personnel.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>👨👩👧 Peace of Mind</h3>
+                <p>Know that your family, home, or business is safe. Whether you're at work, on vacation, or just away from home, CCTV provides invaluable peace 
+of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Network Infrastructure Section -->
+    <section class="service-section">
+        <div class="service-content">
+            <div class="service-info">
+                <h2>Network Infrastructure</h2>
+                <p>A strong network infrastructure is the backbone of any modern home or business. We design and install reliable network solutions that keep you 
+connected and productive.</p>
+                <p>From simple home WiFi setups to complex office networks, our experts ensure you have fast, secure, and reliable connectivity.</p>
+                <ul>
+                    <li>Office network installation</li>
+                    <li>WiFi setup and optimization</li>
+                    <li>Structured cabling (CAT5e, CAT6, CAT7)</li>
+                    <li>Server room setup</li>
+                    <li>Network security solutions</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+            </div>
+            <div class="service-image">
+                <svg width="300" height="250" viewBox="0 0 300 250">
+                    <circle cx="150" cy="50" r="20" fill="#0066cc"/>
+                    <circle cx="80" y="150" r="15" fill="#004499"/>
+                    <circle cx="150" y="150" r="15" fill="#004499"/>
+                    <circle cx="220" y="150" r="15" fill="#004499"/>
+                    <circle cx="80" y="220" r="15" fill="#004499"/>
+                    <circle cx="150" y="220" r="15" fill="#004499"/>
+                    <circle cx="220" y="220" r="15" fill="#004499"/>
+                    <line x1="150" y1="70" x2="80" y2="135" stroke="#0066cc" stroke-width="2"/>
+                    <line x1="150" y1="70" x2="150" y2="135" stroke="#0066cc" stroke-width="2"/>
+                    <line x1="150" y1="70" x2="220" y2="135" stroke="#0066cc" stroke-width="2"/>
+                    <line x1="80" y1="165" x2="80" y2="205" stroke="#0066cc" stroke-width="2"/>
+                    <line x1="150" y1="165" x2="150" y2="205" stroke="#0066cc" stroke-width="2"/>
+                    <line x1="220" y1="165" x2="220" y2="205" stroke="#0066cc" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Network Infrastructure -->
+    <section class="advantages" style="background: var(--gray);">
+        <div class="section-title">
+            <h2>What is Network Infrastructure?</h2>
+            <p>Understanding the backbone of modern connectivity</p>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <h3>📡 Definition</h3>
+                <p>Network infrastructure refers to the hardware, software, and connectivity resources that enable devices to communicate and share data. It 
+includes cables, routers, switches, access points, and servers.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🏠 For Homes</h3>
+                <p>A proper home network infrastructure ensures all your devices - phones, computers, smart TVs, and IoT devices - work seamlessly together with 
+fast WiFi coverage in every room.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🏢 For Offices</h3>
+                <p>Business networks require robust infrastructure to handle multiple users, heavy data traffic, cloud services, video conferencing, and 
+mission-critical applications.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🔧 Key Components</h3>
+                <p>Essential elements include routers, switches, access points, Ethernet cabling, firewalls, and network attached storage (NAS). Quality 
+installation ensures optimal performance.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>⚡ Benefits</h3>
+                <p>Well-designed network infrastructure provides fast and reliable connectivity, improved productivity, better security, easier troubleshooting, 
+and scalable solutions for future growth.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>🎯 Why It Matters</h3>
+                <p>Poor network infrastructure leads to slow speeds, dropped connections, security vulnerabilities, and business downtime. Professional 
+installation ensures peak performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Need Any of These Services?</h2>
+        <p>Contact us today for a free consultation and personalized quote.</p>
+        <a href="contact.html" class="btn btn-primary">Contact Us Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Voltage Solution Limited</h3>
+                <p>Your trusted partner for solar energy, security systems, and network infrastructure solutions in Tanzania.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></p>
+                <p><a href="services.html" style="color: #ccc; text-decoration: none;">Services</a></p>
+                <p><a href="about.html" style="color: #ccc; text-decoration: none;">About</a></p>
+                <p><a href="contact.html" style="color: #ccc; text-decoration: none;">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <p>Solar System Installation</p>
+                <p>CCTV Camera Systems</p>
+                <p>Network Infrastructure</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>Phone: +255 0777252846</p>
+                <p>Email: sammyfresh@hotmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Voltage Solution Limited. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
